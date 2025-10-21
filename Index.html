@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Para Ti, Bonita 💖</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #ffb6c1, #ff69b4, #ff1493);
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      position: relative;
+    }
+
+    /* 💖 Corazones flotando */
+    .corazon {
+      position: absolute;
+      color: rgba(255,255,255,0.6);
+      font-size: 20px;
+      animation: flotar 6s linear infinite;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 40px;
+    }
+
+    .titulo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      margin-bottom: 30px;
+      color: #fff;
+      text-shadow: 0 0 15px #ff1493;
+      animation: latido 2s infinite;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .texto {
+      font-size: 1.3em;
+      width: 85%;
+      margin: auto;
+      min-height: 180px;
+      border-right: 2px solid #fff;
+      white-space: pre-wrap;
+      overflow: hidden;
+      text-shadow: 0 0 6px rgba(255,255,255,0.6);
+      animation: parpadeo 1s infinite;
+    }
+
+    @keyframes parpadeo {
+      0%, 50% { border-color: #fff; }
+      51%, 100% { border-color: transparent; }
+    }
+
+    .galeria {
+      margin-top: 50px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .galeria img {
+      width: 190px;
+      height: 190px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 0 25px rgba(255,255,255,0.6);
+      transition: transform 0.5s, box-shadow 0.5s;
+      animation: brillo 3s infinite alternate;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #fff;
+    }
+
+    @keyframes brillo {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.3); }
+    }
+
+    .boton-musica {
+      margin-top: 40px;
+      background: #ff1493;
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      font-size: 1.1em;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #fff;
+      transition: 0.3s;
+    }
+
+    .boton-musica:hover {
+      background: #ff69b4;
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #fff;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 💞 Corazones flotando (se crean dinámicamente con JS) -->
+  <div id="corazones"></div>
+
+  <div class="container">
+    <h1 class="titulo">💌 Para ti, Bonita 💌</h1>
+    
+    <div class="texto" id="letra"></div>
+    
+    <div class="galeria">
+      <img src="Imagenes/A.jpg" alt="Foto 1">
+      <img src="Imagenes/Enf.jpg" alt="Foto 2">
+      <img src="Imagenes/A.jpg" alt="Foto 3">
+    </div>
+
+    <button class="boton-musica" onclick="reproducirMusica()">🎵 Reproducir canción</button>
+
+    <audio id="musica" loop>
+      <source src="Imagenes/Rio Roma.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+  </div>
+
+  <script>
+    // 💕 Letra inspirada en "Me Cambiaste la Vida" - Río Roma
+    const texto = `Desde que te vi, supe que eras para mí 💖
+Tus ojos, tu sonrisa... todo en ti cambió mi mundo.
+
+Me cambiaste la vida desde que llegaste a mí,
+eres ese sol que en mi alma volvió a salir. ☀️
+
+Tú pintaste de colores mi tristeza gris,
+y ahora solo pienso en hacerte feliz. 🌹
+
+Gracias por existir, por ser esa razón
+que le da sentido a mi corazón. 💞`;
+
+    let i = 0;
+    function escribir() {
+      if (i < texto.length) {
+        document.getElementById("letra").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 70);
+      }
+    }
+    window.onload = () => {
+      escribir();
+      crearCorazones();
+    };
+
+    function reproducirMusica() {
+      const musica = document.getElementById("musica");
+      musica.play();
+    }
+
+    // 💗 Corazones flotando dinámicamente
+    function crearCorazones() {
+      const contenedor = document.getElementById('corazones');
+      setInterval(() => {
+        const corazon = document.createElement('div');
+        corazon.classList.add('corazon');
+        corazon.innerHTML = '💖';
+        corazon.style.left = Math.random() * 100 + 'vw';
+        corazon.style.fontSize = Math.random() * 20 + 15 + 'px';
+        corazon.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        contenedor.appendChild(corazon);
+        setTimeout(() => corazon.remove(), 6000);
+      }, 400);
+    }
+  </script>
+</body>
+</html>
